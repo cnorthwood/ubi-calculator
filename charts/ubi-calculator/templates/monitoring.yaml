@@ -15,4 +15,6 @@ spec:
     staticConfig:
       static:
         - "https://{{ .Values.ingress.hostname }}/ubi/"
+      labels:
+        part_of: {{ include "ubi-calculator.partOf" . }}
 {{- end }}

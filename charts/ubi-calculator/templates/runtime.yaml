@@ -13,6 +13,7 @@ spec:
     metadata:
       labels:
         {{- include "ubi-calculator.selectorLabels" . | nindent 8 }}
+        {{- include "ubi-calculator.partOfLabel" . | nindent 8 }}
       annotations:
         {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}
