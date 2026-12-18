@@ -36,6 +36,7 @@ Common labels
 {{- define "ubi-calculator.labels" -}}
 helm.sh/chart: {{ include "ubi-calculator.chart" . }}
 {{ include "ubi-calculator.selectorLabels" . }}
+{{ include "ubi-calculator.partOfLabel" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
@@ -48,4 +49,16 @@ Selector labels
 {{- define "ubi-calculator.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "ubi-calculator.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}
+
+{{/*
+The app this belongs to, for coven's alerts (see docs/deploying-apps.md in omelette-gay/coven). Not a selector label, as
+a Deployment's selector can't change
+*/}}
+{{- define "ubi-calculator.partOf" -}}
+ubi-calculator
+{{- end }}
+
+{{- define "ubi-calculator.partOfLabel" -}}
+app.kubernetes.io/part-of: {{ include "ubi-calculator.partOf" . }}
 {{- end }}
